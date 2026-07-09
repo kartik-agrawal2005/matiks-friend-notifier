@@ -1,0 +1,24 @@
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore temp/build files
+temp_*.js
+*.log
+*.tmp
+
+# Ignore node_modules (if any)
+node_modules/
+
+# Ignore packed extension
+*.crx
+*.pem
+*.zip

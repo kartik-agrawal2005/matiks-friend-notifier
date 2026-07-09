@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matiks Friend Notifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-glow"></div>
+      <div class="logo-section">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="url(#grad1)" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">Matiks Notifier</h1>
+          <p class="app-subtitle">Friend Online Alerts</p>
+        </div>
+      </div>
+      <div id="status-badge" class="status-badge status-disconnected">
+        <span class="status-dot"></span>
+        <span id="status-text">Discovering...</span>
+      </div>
+    </header>
+
+    <!-- Connection Info Panel -->
+    <div id="connection-panel" class="panel connection-panel">
+      <div class="panel-header" data-toggle-target="connection-details">
+        <span class="panel-icon">🔗</span>
+        <span class="panel-title">API Connection</span>
+        <span class="panel-toggle" id="connection-toggle">▸</span>
+      </div>
+      <div id="connection-details" class="panel-details hidden">
+        <div class="detail-row">
+          <span class="detail-label">Endpoint</span>
+          <span class="detail-value" id="detail-endpoint">Not discovered</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Auth</span>
+          <span class="detail-value" id="detail-auth">Not captured</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Token Renew</span>
+          <span class="detail-value" id="detail-query">Not found</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Operations</span>
+          <span class="detail-value" id="detail-operations">0 discovered</span>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-clear-config" title="Clear all discovered config">
+          Reset Config
+        </button>
+      </div>
+    </div>
+
+    <!-- Add Friend Section -->
+    <div class="panel add-friend-panel">
+      <div class="input-group">
+        <input
+          type="text"
+          id="friend-input"
+          class="friend-input"
+          placeholder="Enter friend's username..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="btn btn-primary" id="btn-add-friend">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Watch
+        </button>
+      </div>
+      <p class="input-hint">You'll get a notification when they come online</p>
+    </div>
+
+    <!-- Watched Friends List -->
+    <div class="panel friends-panel">
+      <div class="panel-header">
+        <span class="panel-icon">👥</span>
+        <span class="panel-title">Watching</span>
+        <span class="friend-count" id="friend-count">0</span>
+      </div>
+
+      <div id="friends-list" class="friends-list">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">🔔</div>
+          <p class="empty-text">No friends being watched</p>
+          <p class="empty-hint">Add a username above to get notified when they come online</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discovered Friends Cache -->
+    <div id="cache-panel" class="panel cache-panel hidden">
+      <div class="panel-header" data-toggle-target="cache-details">
+        <span class="panel-icon">📡</span>
+        <span class="panel-title">Live Friend Data</span>
+        <span class="panel-toggle" id="cache-toggle">▸</span>
+      </div>
+      <div id="cache-details" class="panel-details hidden">
+        <div id="cache-list" class="cache-list"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button class="btn btn-sm btn-ghost" id="btn-force-poll">
+        🔄 Check Now
+      </button>
+      <span class="footer-text">Open Matiks to auto-discover API</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
